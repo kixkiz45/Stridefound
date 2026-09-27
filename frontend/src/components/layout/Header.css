@@ -1,0 +1,49 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-dark-blue);
+  border-bottom: 3px solid var(--color-gold);
+}
+
+.app-header__title {
+  color: var(--color-white);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.app-header__nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.app-header__tab {
+  color: var(--color-white);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px 4px 0 0;
+  font-weight: 600;
+}
+
+.app-header__tab--active {
+  background-color: var(--color-gold);
+  color: var(--color-dark-blue);
+}
+
+.app-header__account {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-white);
+}
+
+.app-header__account button {
+  background-color: var(--color-gold);
+  color: var(--color-dark-blue);
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
