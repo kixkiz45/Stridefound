@@ -71,6 +71,7 @@ public class AuthController {
 
     @GetMapping("/csrf")
     public ResponseEntity<Void> csrf(CsrfToken csrfToken) {
+        csrfToken.getToken();
         return ResponseEntity.ok().build();
     }
 }
