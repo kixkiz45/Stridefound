@@ -1,0 +1,212 @@
+/* Story 5 - Possible matches. Colors from the "Color Theme" sheet.
+   All classes are prefixed pm- so they cannot clash with other pages. */
+.pm-page {
+  /* Taken from the team's shared colors in src/index.css, with the same values as fallbacks. */
+  --pm-dark-blue: var(--color-dark-blue, #002d72);
+  --pm-gold: var(--color-gold, #ffb81c);
+  --pm-medium-blue: var(--color-medium-blue, #428acb);
+  --pm-white: var(--color-white, #ffffff);
+  --pm-background: var(--color-bg, #f4f6f8);
+  --pm-light-blue: var(--color-light-blue, #e8f0fa);
+  --pm-text: var(--color-text, #243247);
+  --pm-border: var(--color-border, #8596ac);
+  --pm-error-text: var(--color-error-text, #a83232);
+  --pm-error-bg: var(--color-error-bg, #fdeeee);
+
+  /* The shared layout centers each page inside <main class="page">; take its full width. */
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 4px 40px;
+  color: var(--pm-text);
+  text-align: left;
+}
+
+.pm-page *,
+.pm-page *::before,
+.pm-page *::after {
+  box-sizing: inherit;
+}
+
+/* :where() keeps this reset at zero specificity so the rules below win without !important. */
+:where(.pm-page) :where(p, h2, h3) {
+  margin: 0;
+}
+
+.pm-title {
+  color: var(--pm-dark-blue);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pm-for {
+  margin-top: 16px;
+  font-size: 1.05rem;
+}
+
+.pm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin: 16px 0 24px;
+}
+
+.pm-limits {
+  font-size: 0.95rem;
+}
+
+.pm-button {
+  font: inherit;
+  font-size: 0.95rem;
+  min-height: 40px;
+  padding: 8px 28px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.pm-button-primary {
+  background: var(--pm-dark-blue);
+  color: var(--pm-white);
+  border: 1px solid var(--pm-dark-blue);
+  min-width: 120px;
+}
+
+.pm-button-primary:hover:not(:disabled) {
+  background: #00245c;
+}
+
+.pm-button-primary:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.pm-button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: var(--pm-white);
+  color: var(--pm-dark-blue);
+  border: 1px solid var(--pm-border);
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.pm-button-outline:hover {
+  border-color: var(--pm-dark-blue);
+}
+
+.pm-button:focus-visible,
+.pm-link:focus-visible {
+  outline: 3px solid var(--pm-gold);
+  outline-offset: 2px;
+}
+
+.pm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.pm-card {
+  background: var(--pm-light-blue);
+  border: 1px solid var(--pm-border);
+  padding: 16px 16px 16px 14px;
+}
+
+.pm-card-top,
+.pm-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pm-card-top {
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.pm-card-bottom {
+  align-items: flex-end;
+  margin-top: 8px;
+}
+
+.pm-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--pm-text);
+}
+
+.pm-score {
+  color: var(--pm-dark-blue);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pm-meta {
+  margin-bottom: 6px;
+}
+
+.pm-reason,
+.pm-meta {
+  font-size: 0.95rem;
+}
+
+.pm-note {
+  padding: 16px 0;
+}
+
+.pm-alert {
+  background: var(--pm-error-bg);
+  color: var(--pm-error-text);
+  border: 1px solid var(--pm-error-text);
+  padding: 14px 16px;
+}
+
+.pm-alert-title,
+.pm-empty-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.pm-empty {
+  background: var(--pm-white);
+  border: 1px solid var(--pm-border);
+  padding: 16px;
+  max-width: 68ch;
+}
+
+.pm-footer {
+  margin-top: 24px;
+  max-width: 68ch;
+  line-height: 1.5;
+}
+
+.pm-link {
+  color: var(--pm-dark-blue);
+  text-decoration: underline;
+}
+
+.pm-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .pm-card-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pm-button-outline {
+    width: 100%;
+  }
+}
