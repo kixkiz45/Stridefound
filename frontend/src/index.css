@@ -33,3 +33,43 @@ h1,
 h2 {
   font-weight: 600;
 }
+
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  flex: 1;
+}
+
+.btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 1.25rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-medium-blue);
+  outline-offset: 2px;
+}
+
+.btn--gold {
+  background-color: var(--color-gold);
+  color: var(--color-dark-blue);
+}
+
+.btn--blue {
+  background-color: var(--color-dark-blue);
+  color: var(--color-white);
+}
+
+.btn--outline {
+  background-color: var(--color-white);
+  color: var(--color-dark-blue);
+  border-color: var(--color-border);
+}

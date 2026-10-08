@@ -2,6 +2,9 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import "./Header.css";
 
+const tabClass = ({ isActive }) =>
+  isActive ? "app-header__tab app-header__tab--active" : "app-header__tab";
+
 export default function Header() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -15,28 +18,33 @@ export default function Header() {
     <header className="app-header">
       <h1 className="app-header__title">Pace Lost and Found</h1>
       {user ? (
-        <div className="app-header__account">
-          <span>Logged in as {user.name}</span>
-          <button type="button" onClick={handleLogout}>
+        <nav className="app-header__nav">
+          <NavLink to="/" end className={tabClass}>
+            Home
+          </NavLink>
+          <NavLink to="/browse" className={tabClass}>
+            Browse
+          </NavLink>
+          <NavLink to="/report" className={tabClass}>
+            Report Item
+          </NavLink>
+          <NavLink to="/my-reports" className={tabClass}>
+            My Reports
+          </NavLink>
+          <button
+            type="button"
+            className="app-header__tab app-header__logout"
+            onClick={handleLogout}
+          >
             Log out
           </button>
-        </div>
+        </nav>
       ) : (
         <nav className="app-header__nav">
-          <NavLink
-            to="/login"
-            className={({ isActive }) =>
-              isActive ? "app-header__tab app-header__tab--active" : "app-header__tab"
-            }
-          >
+          <NavLink to="/login" className={tabClass}>
             Log in
           </NavLink>
-          <NavLink
-            to="/create-account"
-            className={({ isActive }) =>
-              isActive ? "app-header__tab app-header__tab--active" : "app-header__tab"
-            }
-          >
+          <NavLink to="/create-account" className={tabClass}>
             Create account
           </NavLink>
         </nav>

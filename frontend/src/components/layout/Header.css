@@ -1,8 +1,8 @@
 .app-header {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1.5rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem 0;
   background-color: var(--color-dark-blue);
   border-bottom: 3px solid var(--color-gold);
 }
@@ -15,6 +15,7 @@
 
 .app-header__nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -26,24 +27,20 @@
   font-weight: 600;
 }
 
-.app-header__tab--active {
+.app-header__tab:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.app-header__tab--active,
+.app-header__tab--active:hover {
   background-color: var(--color-gold);
   color: var(--color-dark-blue);
 }
 
-.app-header__account {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  color: var(--color-white);
-}
-
-.app-header__account button {
-  background-color: var(--color-gold);
-  color: var(--color-dark-blue);
+.app-header__logout {
+  background: none;
   border: none;
-  border-radius: 4px;
-  padding: 0.5rem 1rem;
+  font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
