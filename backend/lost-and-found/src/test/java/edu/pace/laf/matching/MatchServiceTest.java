@@ -13,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import edu.pace.laf.matching.exceptions.MatchSourceNotFoundException;
+import edu.pace.laf.matching.exceptions.MatchingUnavailableException;
 import edu.pace.laf.matching.exceptions.NotReportOwnerException;
 import edu.pace.laf.matching.exceptions.ReportNotActiveException;
 
@@ -151,4 +152,9 @@ class MatchServiceTest {
         assertThrows(ReportNotActiveException.class, () -> service.findMatches(FOUND_WALLET_RESOLVED, OTHER));
     }
 
+    @Test
+    void notConnectedSourceReportsUnavailable() {
+        MatchService unconnected = new MatchService(new NotConnectedCandidateSource(), MatchingProperties.defaults());
+        assertThrows(MatchingUnavailableException.class, () -> unconnected.findMatches(LOST_WALLET, STUDENT));
+    }
 }
