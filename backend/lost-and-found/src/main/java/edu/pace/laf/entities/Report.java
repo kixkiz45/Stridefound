@@ -24,6 +24,11 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * A lost or found item report posted by a user. The {@link #side} decides whether it is a lost or found
+ * report and never changes after creation. Matching reads these fields through
+ * {@code edu.pace.laf.matching.MatchableReport}.
+ */
 @Entity
 @Table(name = "reports")
 @Getter
@@ -33,28 +38,35 @@ import lombok.Setter;
 @Builder
 public class Report {
 
+    /** Database-generated primary key. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    /** Whether this is a LOST or FOUND report; fixed once saved. */
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, updatable = false)
     private ReportSide side;
 
+    /** Current lifecycle state; defaults to {@link ReportStatus#ACTIVE}. */
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     @Builder.Default
     private ReportStatus status = ReportStatus.ACTIVE;
 
+    /** Short name of the item, such as "Black wallet". */
     @Column(nullable = false)
     private String itemName;
 
+    /** Item category, such as "Wallet"; compared during matching. */
     @Column(nullable = false)
     private String category;
 
+    /** Main color of the item; compared during matching. */
     @Column(nullable = false)
     private String color;
 
+    /** Free-text description of the item (up to 1000 characters). */
     @Column(nullable = false, length = 1000)
     private String description;
 
@@ -62,20 +74,25 @@ public class Report {
     @Column(nullable = false)
     private LocalDate eventDate;
 
+    /** Campus where the item was lost or found. */
     @Column(nullable = false)
     private String campus;
 
+    /** Specific place on the campus, such as "Library". */
     @Column(nullable = false)
     private String place;
 
+    /** The user who posted the report; fixed once saved. Loaded lazily. */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "owner_id", nullable = false, updatable = false)
     private User owner;
 
+    /** When the report was created; set automatically. */
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
+    /** When the report was last modified; updated automatically. */
     @UpdateTimestamp
     @Column(nullable = false)
     private Instant updatedAt;
