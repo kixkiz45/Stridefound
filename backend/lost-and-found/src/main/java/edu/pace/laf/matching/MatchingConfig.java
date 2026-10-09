@@ -5,6 +5,8 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import edu.pace.laf.repositories.UserRepository;
+
 /**
  * Wires the matching feature. The engine classes are plain Java (no Spring annotations)
  * so they can be unit tested directly; this is the only place they meet Spring.
@@ -20,5 +22,10 @@ public class MatchingConfig {
     @Bean
     public MatchService matchService(ObjectProvider<MatchCandidateSource> sources, MatchingProperties properties) {
         return new MatchService(sources.getIfAvailable(NotConnectedCandidateSource::new), properties);
+    }
+
+    @Bean
+    public CurrentUserResolver matchingCurrentUserResolver(UserRepository users) {
+        return new CurrentUserResolver(users);
     }
 }
