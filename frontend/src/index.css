@@ -9,6 +9,8 @@
   --color-border: #8596ac;
   --color-error-text: #a83232;
   --color-error-bg: #fdeeee;
+  --color-success-bg: #eaf4ee;
+  --color-success-text: #1e6b3a;
 
   font: 16px/145% system-ui, "Segoe UI", Roboto, sans-serif;
   color: var(--color-text);
