@@ -1,3 +1,4 @@
+// Same API as TextField, rendering a textarea.
 export default function TextAreaField({ label, name, value, onChange, error, rows = 4, ...rest }) {
   return (
     <div className="field">

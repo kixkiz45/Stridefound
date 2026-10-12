@@ -1,3 +1,7 @@
+/*
+ * Same API as TextField. `options` is a list of strings; `placeholder` is the
+ * empty first option (value ""), so "required" checks can test for "".
+ */
 export default function SelectField({
   label,
   name,
