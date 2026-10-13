@@ -1,0 +1,75 @@
+.my-reports {
+  width: 100%;
+  max-width: 720px;
+  align-self: flex-start;
+}
+
+.my-reports h2 {
+  color: var(--color-dark-blue);
+  margin-top: 0;
+}
+
+.my-reports__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.report-item {
+  background-color: var(--color-light-blue);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.report-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.report-item h3 {
+  margin: 0;
+  color: var(--color-dark-blue);
+}
+
+.report-item__meta {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+
+.report-item__link {
+  display: inline-block;
+  margin-top: 0.25rem;
+  color: var(--color-dark-blue);
+  font-weight: 600;
+}
+
+.status-badge {
+  border-radius: 999px;
+  padding: 0.15rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge--active {
+  color: var(--color-dark-blue);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-medium-blue);
+}
+
+.status-badge--resolved {
+  color: var(--color-success-text);
+  background-color: var(--color-success-bg);
+}
+
+.status-badge--withdrawn,
+.status-badge--removed {
+  color: var(--color-error-text);
+  background-color: var(--color-error-bg);
+}

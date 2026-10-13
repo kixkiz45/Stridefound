@@ -7,6 +7,9 @@ import LoginPage from "./pages/LoginPage";
 import CreateAccountPage from "./pages/CreateAccountPage";
 import HomePage from "./pages/HomePage";
 import ComingSoonPage from "./pages/ComingSoonPage";
+import ReportPage from "./pages/ReportPage";
+import MyReportsPage from "./pages/MyReportsPage";
+import MatchesPage from "./pages/MatchesPage";
 
 function App() {
   const { isLoading } = useAuth();
@@ -42,21 +45,40 @@ function App() {
             </ProtectedRoute>
           }
         />
-        {[
-          ["/browse", "Browse"],
-          ["/report", "Report Item"],
-          ["/my-reports", "My Reports"],
-        ].map(([path, title]) => (
-          <Route
-            key={path}
-            path={path}
-            element={
-              <ProtectedRoute>
-                <ComingSoonPage title={title} />
-              </ProtectedRoute>
-            }
-          />
-        ))}
+        <Route
+          path="/browse"
+          element={
+            <ProtectedRoute>
+              <ComingSoonPage title="Browse" />
+            </ProtectedRoute>
+          }
+        />
+        {/* /report?type=lost|found (the Home page links set the type). */}
+        <Route
+          path="/report"
+          element={
+            <ProtectedRoute>
+              <ReportPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/my-reports"
+          element={
+            <ProtectedRoute>
+              <MyReportsPage />
+            </ProtectedRoute>
+          }
+        />
+        {/* Linked from each active lost report on My Reports. */}
+        <Route
+          path="/my-reports/:id/matches"
+          element={
+            <ProtectedRoute>
+              <MatchesPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

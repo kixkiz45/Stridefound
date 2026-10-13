@@ -1,0 +1,55 @@
+package edu.pace.laf.controllers;
+
+import java.net.URI;
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import edu.pace.laf.dto.CreateLostReportRequest;
+import edu.pace.laf.dto.ReportResponse;
+import edu.pace.laf.services.ReportService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+/**
+ * REST endpoints for creating and listing the logged-in user's lost and found reports.
+ * All endpoints require an authenticated session.
+ */
+@RestController
+@RequestMapping("/api/reports")
+@RequiredArgsConstructor
+public class ReportController {
+
+    private final ReportService reportService;
+
+    /**
+     * Creates an Active lost-item report owned by the logged-in user.
+     *
+     * @param request        the validated item details; missing fields and future dates are rejected with 400
+     * @param authentication the current session; its name is the owner's email
+     * @return 201 Created with a {@code Location} header and the saved report, including its matches link
+     */
+    @PostMapping("/lost")
+    public ResponseEntity<ReportResponse> createLostReport(@Valid @RequestBody CreateLostReportRequest request,
+            Authentication authentication) {
+        ReportResponse created = reportService.createLostReport(authentication.getName(), request);
+        return ResponseEntity.created(URI.create("/api/reports/" + created.id())).body(created);
+    }
+
+    /**
+     * Lists every report (any status) owned by the logged-in user, newest first.
+     *
+     * @param authentication the current session; its name is the owner's email
+     * @return the user's reports, or an empty list if they have none
+     */
+    @GetMapping("/mine")
+    public List<ReportResponse> getMyReports(Authentication authentication) {
+        return reportService.getMyReports(authentication.getName());
+    }
+}
