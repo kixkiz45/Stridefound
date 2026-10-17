@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/us4/*.test.mjs",
+    "check:us4": "npm test && npm run lint && npm run build"
   },
   "dependencies": {
     "react": "^19.2.8",

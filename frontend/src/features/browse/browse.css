@@ -1,0 +1,64 @@
+/* US4 Browse and Search styles. */
+.browse { width: min(1120px, 100%); min-width: 0; }
+.browse__heading { margin-bottom: 1.5rem; }
+.browse__heading h2 { color: var(--color-dark-blue); margin: 0 0 .5rem; font-size: 1.75rem; }
+.browse__heading p { margin: 0; }
+/* Search fields and buttons. Use the shared page colors. */
+.browse__filters { padding: 1.5rem; background: var(--color-white); border: 1px solid var(--color-border); border-radius: 6px; }
+.browse__field { display: flex; flex-direction: column; gap: .45rem; min-width: 0; font-size: .9rem; font-weight: 600; }
+.browse__field input, .browse__field select { width: 100%; min-width: 0; min-height: 44px; padding: .65rem .75rem; border: 1px solid var(--color-border); border-radius: 4px; background: white; color: var(--color-text); font: inherit; font-weight: 400; }
+.browse__keyword { margin-bottom: 1rem; }
+.browse__filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.browse__field-error { color: var(--color-error-text); font-size: .85rem; font-weight: 400; }
+.browse__field [aria-invalid="true"] { border-color: var(--color-error-text); }
+.browse__filter-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
+.browse__filter-footer p { font-size: .85rem; margin: 0; }
+.browse__actions { display: flex; gap: .6rem; }
+.browse__button { min-height: 42px; padding: .6rem 1.05rem; border: 1px solid var(--color-border); border-radius: 4px; background: white; color: var(--color-dark-blue); font: inherit; font-weight: 600; cursor: pointer; }
+.browse__button:hover:not(:disabled) { background: var(--color-light-blue); }
+.browse__button--primary { background: var(--color-gold); border-color: var(--color-gold); min-width: 112px; }
+.browse__button--primary:hover:not(:disabled) { background: #f2ad12; }
+.browse__button:disabled { opacity: .5; cursor: not-allowed; }
+.browse__button:focus-visible, .browse__field input:focus-visible, .browse__field select:focus-visible { outline: 3px solid var(--color-medium-blue); outline-offset: 3px; }
+/* Result cards and page controls. */
+.browse__results { margin-top: 1.75rem; }
+.browse__results-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.browse__results-heading h3, .browse__results-heading p { margin: 0; }
+.browse__results-heading p { font-size: .9rem; }
+.browse__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.browse__card { min-width: 0; display: flex; flex-direction: column; padding: 1.25rem; background: white; border: 1px solid #c8d1dc; border-radius: 6px; overflow-wrap: anywhere; }
+.browse__card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.browse__badge { display: inline-block; font-size: .8rem; font-weight: 700; padding: .2rem .7rem; border-radius: 4px; }
+.browse__badge--lost { background: #fff0c7; color: #704600; }
+.browse__badge--found { background: var(--color-success-bg); color: var(--color-success-text); }
+.browse__active { color: #53627a; font-size: .8rem; }
+.browse__card h3 { margin: .9rem 0 .45rem; color: var(--color-dark-blue); font-size: 1.15rem; line-height: 1.4; }
+.browse__description { margin: 0 0 1rem; font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.browse__meta { display: grid; gap: .45rem; margin: auto 0 1rem; font-size: .85rem; }
+.browse__meta div { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: .5rem; }
+.browse__meta dt { color: #53627a; }
+.browse__meta dd { margin: 0; overflow-wrap: anywhere; }
+.browse__view { align-self: flex-start; padding: .45rem .85rem; min-height: 38px; font-size: .9rem; }
+.browse__pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; padding-top: 1.5rem; }
+.browse__pagination span { font-size: .9rem; }
+/* Loading, no results and failed requests have separate messages. */
+.browse__loading, .browse__empty { text-align: center; padding: 2.5rem 1rem; background: white; border: 1px dashed var(--color-border); border-radius: 6px; }
+.browse__empty h4 { font-size: 1.1rem; margin: 0 0 .65rem; }
+.browse__empty p { margin: 0 0 1rem; }
+.browse__error { background: var(--color-error-bg); color: var(--color-error-text); border: 1px solid #edbebe; border-radius: 4px; padding: 1rem; }
+.browse__error p { margin-top: 0; }
+/* Keep the item popup readable and scrollable on smaller screens. */
+.browse__dialog { width: min(620px, calc(100% - 2rem)); max-height: calc(100svh - 3rem); overflow: auto; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text); background: white; font: inherit; }
+.browse__dialog::backdrop { background: rgb(0 20 45 / 55%); }
+.browse__dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #dce2ea; margin-bottom: 1.25rem; padding-bottom: .8rem; }
+.browse__dialog-header h2 { color: var(--color-dark-blue); margin: 0; font-size: 1.2rem; }
+.browse__summary { overflow-wrap: anywhere; }
+.browse__summary h3 { margin: .75rem 0 1rem; color: var(--color-dark-blue); font-size: 1.3rem; }
+.browse__summary h4 { margin-bottom: .4rem; }
+.browse__summary .browse__meta { font-size: .95rem; }
+.browse__full-description { white-space: pre-wrap; margin-top: 0; }
+.browse__note { padding: .85rem; background: var(--color-light-blue); font-size: .85rem; }
+.browse__sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Use fewer card columns when there is less space. */
+@media (max-width: 850px) { .browse__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .browse__filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .browse__cards { grid-template-columns: minmax(0, 1fr); } .browse__filters { padding: 1rem; } .browse__filter-footer { align-items: stretch; flex-direction: column; } .browse__actions { width: 100%; } .browse__actions .browse__button { flex: 1; } .browse__pagination { gap: .65rem; } }

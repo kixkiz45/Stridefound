@@ -6,7 +6,7 @@ import GuestRoute from "./components/routing/GuestRoute";
 import LoginPage from "./pages/LoginPage";
 import CreateAccountPage from "./pages/CreateAccountPage";
 import HomePage from "./pages/HomePage";
-import ComingSoonPage from "./pages/ComingSoonPage";
+import BrowsePage from "./features/browse/BrowsePage";
 import ReportPage from "./pages/ReportPage";
 import MyReportsPage from "./pages/MyReportsPage";
 import MatchesPage from "./pages/MatchesPage";
@@ -45,11 +45,12 @@ function App() {
             </ProtectedRoute>
           }
         />
+        {/* Browse uses the existing login check, just like the other signed-in pages. */}
         <Route
           path="/browse"
           element={
             <ProtectedRoute>
-              <ComingSoonPage title="Browse" />
+              <BrowsePage />
             </ProtectedRoute>
           }
         />
