@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import edu.pace.laf.dto.CreateFoundReportRequest;
 import edu.pace.laf.dto.CreateLostReportRequest;
 import edu.pace.laf.dto.ReportResponse;
 import edu.pace.laf.services.ReportService;
@@ -39,6 +40,20 @@ public class ReportController {
     public ResponseEntity<ReportResponse> createLostReport(@Valid @RequestBody CreateLostReportRequest request,
             Authentication authentication) {
         ReportResponse created = reportService.createLostReport(authentication.getName(), request);
+        return ResponseEntity.created(URI.create("/api/reports/" + created.id())).body(created);
+    }
+
+    /**
+     * Creates an Active found-item report owned by the logged-in user.
+     *
+     * @param request        the validated item details; must include pickup instructions or email-sharing consent
+     * @param authentication the current session; its name is the owner's email
+     * @return 201 Created with a {@code Location} header and the saved report, including its matches link
+     */
+    @PostMapping("/found")
+    public ResponseEntity<ReportResponse> createFoundReport(@Valid @RequestBody CreateFoundReportRequest request,
+            Authentication authentication) {
+        ReportResponse created = reportService.createFoundReport(authentication.getName(), request);
         return ResponseEntity.created(URI.create("/api/reports/" + created.id())).body(created);
     }
 

@@ -82,6 +82,15 @@ public class Report {
     @Column(nullable = false)
     private String place;
 
+    /** How to collect a found item (up to 500 characters); only set on FOUND reports. */
+    @Column(length = 500)
+    private String pickupInstructions;
+
+    /** True if the reporter agreed to share their university email; only meaningful on FOUND reports. */
+    @Column(nullable = false)
+    @Builder.Default
+    private boolean shareEmail = false;
+
     /** The user who posted the report; fixed once saved. Loaded lazily. */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "owner_id", nullable = false, updatable = false)
