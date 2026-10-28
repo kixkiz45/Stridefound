@@ -9,7 +9,7 @@ export default function BrowseCard({ report, onOpen }) {
         <span className="browse__active">Active</span>
       </div>
       <h3>{report.itemName}</h3>
-      <p className="browse__description">{report.description}</p>
+      {report.description && <p className="browse__description">{report.description}</p>}
       <dl className="browse__meta">
         <div><dt>Category</dt><dd>{report.category}</dd></div>
         <div><dt>Color</dt><dd>{report.color}</dd></div>

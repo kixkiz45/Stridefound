@@ -1,74 +1,38 @@
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ApiError } from "../api/client";
-import { createLostReport } from "../api/reportApi";
+import { createFoundReport, createLostReport } from "../api/reportApi";
 import TextField from "../components/form/TextField";
 import SelectField from "../components/form/SelectField";
 import TextAreaField from "../components/form/TextAreaField";
+import CheckboxField from "../components/form/CheckboxField";
 import FormError from "../components/form/FormError";
 import {
   CAMPUS_PLACES,
   CATEGORIES,
   COLORS,
   MAX_DESCRIPTION,
+  MAX_PICKUP_INSTRUCTIONS,
   MAX_SHORT_TEXT,
 } from "../constants/reportOptions";
+import { todayLocal, validate } from "../features/report/reportValidation.mjs";
 import "../styles/auth-forms.css";
 import "./ReportPage.css";
 
-// Local date as yyyy-MM-dd. Not toISOString(), which uses UTC and can be a day off.
-function todayLocal() {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${day}`;
-}
-
 /*
- * Mirrors the rules in the backend's CreateLostReportRequest (required fields,
- * @PastOrPresent date, 255/1000 length limits). Keep the two in sync; the
- * backend is the authority and its fieldErrors are shown if they disagree.
- */
-function validate({
-  itemName,
-  category,
-  color,
-  date,
-  campus,
-  place,
-  description,
-}) {
-  const errors = {};
-  if (!itemName.trim()) {
-    errors.itemName = "Item name is required.";
-  } else if (itemName.trim().length > MAX_SHORT_TEXT) {
-    errors.itemName = `Item name must be at most ${MAX_SHORT_TEXT} characters.`;
-  }
-  if (!category) errors.category = "Category is required.";
-  if (!color) errors.color = "Color is required.";
-  if (!date) {
-    errors.date = "Date lost is required.";
-  } else if (date > todayLocal()) {
-    errors.date = "Date lost must not be in the future.";
-  }
-  if (!campus) errors.campus = "Campus is required.";
-  if (!place) errors.place = "Location is required.";
-  if (!description.trim()) {
-    errors.description = "Description is required.";
-  } else if (description.trim().length > MAX_DESCRIPTION) {
-    errors.description = `Description must be at most ${MAX_DESCRIPTION} characters.`;
-  }
-  return errors;
-}
-
-/*
- * Report form for story 2. /report?type=lost (default) shows the form;
- * ?type=found is a placeholder until story 3 adds a found-item endpoint.
- * On success it navigates to /my-reports with state.justReported, which
- * MyReportsPage reads to show a confirmation banner.
+ * Report form for stories 2 and 3. /report?type=lost (default) reports a lost
+ * item; ?type=found reports a found item and adds the pickup instructions /
+ * share-email fields. On success it navigates to /my-reports with
+ * state.justReported, which MyReportsPage reads to show a confirmation banner.
+ * The form is keyed on the type so switching it in place resets all fields.
  */
 export default function ReportPage() {
   const [searchParams] = useSearchParams();
+  const isFound = searchParams.get("type") === "found";
+  return <ReportForm key={isFound ? "found" : "lost"} isFound={isFound} />;
+}
+
+function ReportForm({ isFound }) {
   const navigate = useNavigate();
 
   const [itemName, setItemName] = useState("");
@@ -78,20 +42,11 @@ export default function ReportPage() {
   const [campus, setCampus] = useState("");
   const [place, setPlace] = useState("");
   const [description, setDescription] = useState("");
+  const [shareEmail, setShareEmail] = useState(true);
+  const [pickupInstructions, setPickupInstructions] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
-  // Must stay below all the hooks above (Rules of Hooks).
-  if (searchParams.get("type") === "found") {
-    return (
-      <div className="report-card">
-        <h2>Report a found item</h2>
-        <p className="form-info">Reporting found items is coming soon.</p>
-        <Link to="/report?type=lost">Report a lost item instead</Link>
-      </div>
-    );
-  }
 
   /*
    * The backend needs both campus and place (the sketch shows one dropdown).
@@ -105,15 +60,20 @@ export default function ReportPage() {
   async function handleSubmit(event) {
     event.preventDefault();
 
-    const nextFieldErrors = validate({
-      itemName,
-      category,
-      color,
-      date,
-      campus,
-      place,
-      description,
-    });
+    const nextFieldErrors = validate(
+      {
+        itemName,
+        category,
+        color,
+        date,
+        campus,
+        place,
+        description,
+        pickupInstructions,
+        shareEmail,
+      },
+      isFound,
+    );
     if (Object.keys(nextFieldErrors).length > 0) {
       setFieldErrors(nextFieldErrors);
       return;
@@ -123,7 +83,7 @@ export default function ReportPage() {
     setFormError("");
     setSubmitting(true);
     try {
-      await createLostReport({
+      const report = {
         itemName: itemName.trim(),
         category,
         color,
@@ -131,12 +91,21 @@ export default function ReportPage() {
         date,
         campus,
         place,
-      });
-      navigate("/my-reports", { state: { justReported: true } });
+      };
+      if (isFound) {
+        await createFoundReport({
+          ...report,
+          pickupInstructions: pickupInstructions.trim(),
+          shareEmail,
+        });
+      } else {
+        await createLostReport(report);
+      }
+      navigate("/my-reports", { state: { justReported: isFound ? "found" : true } });
     } catch (err) {
       // 401: session expired. Field errors show inline; anything else is form-level.
       if (err instanceof ApiError && err.status === 401) {
-        navigate("/login", { state: { from: { pathname: "/report" } } });
+        navigate("/login", { state: { from: { pathname: "/report", search: isFound ? "?type=found" : "" } } });
       } else if (!(err instanceof ApiError)) {
         setFormError("Something went wrong. Please try again.");
       } else if (Object.keys(err.fieldErrors).length > 0) {
@@ -151,7 +120,7 @@ export default function ReportPage() {
 
   return (
     <div className="report-card">
-      <h2>Report a lost item</h2>
+      <h2>{isFound ? "Report a found item" : "Report a lost item"}</h2>
       <FormError message={formError} />
       <form onSubmit={handleSubmit} noValidate>
         <TextField
@@ -185,7 +154,7 @@ export default function ReportPage() {
 
         <div className="report-form__row">
           <TextField
-            label="Date lost *"
+            label={isFound ? "Date found *" : "Date lost *"}
             name="date"
             type="date"
             value={date}
@@ -217,14 +186,39 @@ export default function ReportPage() {
         </div>
 
         <TextAreaField
-          label="Description *"
+          label="Description"
           name="description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           error={fieldErrors.description}
-          placeholder="Describe the item (brand, markings, contents...)"
+          placeholder={
+            isFound
+              ? "Describe the item you found (brand, markings, contents...)"
+              : "Describe the item (brand, markings, contents...)"
+          }
           maxLength={MAX_DESCRIPTION}
         />
+
+        {isFound && (
+          <>
+            <CheckboxField
+              label="I agree to show my university email on this report."
+              name="shareEmail"
+              checked={shareEmail}
+              onChange={(e) => setShareEmail(e.target.checked)}
+              hint="Only on the details page, not on browse cards."
+            />
+            <TextField
+              label="Pickup instructions (required if the box is unchecked)"
+              name="pickupInstructions"
+              value={pickupInstructions}
+              onChange={(e) => setPickupInstructions(e.target.value)}
+              error={fieldErrors.pickupInstructions || fieldErrors.contactMethodProvided}
+              placeholder="Add pickup instructions here..."
+              maxLength={MAX_PICKUP_INSTRUCTIONS}
+            />
+          </>
+        )}
 
         <div className="report-form__actions">
           <button type="submit" className="btn-primary" disabled={submitting}>

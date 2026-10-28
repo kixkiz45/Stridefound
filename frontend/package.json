@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test tests/us4/*.test.mjs",
+    "test": "node --test tests/us*/*.test.mjs",
     "check:us4": "npm test && npm run lint && npm run build"
   },
   "dependencies": {

@@ -72,7 +72,8 @@ public class ReportService {
                 .itemName(itemName.trim())
                 .category(category.trim())
                 .color(color.trim())
-                .description(description.trim())
+                // Optional on the form; stored as an empty string so the column stays non-null.
+                .description(description == null ? "" : description.trim())
                 .eventDate(date)
                 .campus(campus.trim())
                 .place(place.trim())

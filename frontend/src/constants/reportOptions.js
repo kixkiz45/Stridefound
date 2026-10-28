@@ -37,6 +37,7 @@ export const CAMPUS_PLACES = {
   Westchester: ["Library", "Student Center", "Classroom Building", "Cafeteria", "Gym", "Other"],
 };
 
-// Length limits from the backend's CreateLostReportRequest (@Size).
+// Length limits from the backend's report request DTOs (@Size).
 export const MAX_SHORT_TEXT = 255;
 export const MAX_DESCRIPTION = 1000;
+export const MAX_PICKUP_INSTRUCTIONS = 500;

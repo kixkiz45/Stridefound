@@ -11,7 +11,7 @@ public record CreateLostReportRequest(
         @NotBlank @Size(max = 255) String itemName,
         @NotBlank @Size(max = 255) String category,
         @NotBlank @Size(max = 255) String color,
-        @NotBlank @Size(max = 1000) String description,
+        @Size(max = 1000) String description,
         @NotNull @PastOrPresent(message = "must not be in the future") LocalDate date,
         @NotBlank @Size(max = 255) String campus,
         @NotBlank @Size(max = 255) String place) {

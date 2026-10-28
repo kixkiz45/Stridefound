@@ -11,6 +11,37 @@ export function createLostReport({ itemName, category, color, description, date,
   });
 }
 
+/*
+ * POST /api/reports/found. Saves an Active found report under the logged-in user.
+ * Needs pickupInstructions or shareEmail; otherwise fieldErrors.contactMethodProvided.
+ */
+export function createFoundReport({
+  itemName,
+  category,
+  color,
+  description,
+  date,
+  campus,
+  place,
+  pickupInstructions,
+  shareEmail,
+}) {
+  return apiRequest("/api/reports/found", {
+    method: "POST",
+    body: {
+      itemName,
+      category,
+      color,
+      description,
+      date,
+      campus,
+      place,
+      pickupInstructions,
+      shareEmail,
+    },
+  });
+}
+
 // GET /api/reports/mine. The user's reports in every status, newest first.
 export function getMyReports() {
   return apiRequest("/api/reports/mine");
