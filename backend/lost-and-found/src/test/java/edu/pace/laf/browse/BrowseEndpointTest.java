@@ -114,9 +114,10 @@ class BrowseEndpointTest {
     @Test void existingMineAndMatchingRoutesAreNotShadowed() throws Exception {
         mvc.perform(get("/api/reports/mine").with(user(EMAIL))).andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].itemName").value("Black wallet"));
+        // Matching is connected to saved reports now (Story 3), so the owner gets a normal answer.
         mvc.perform(get("/api/reports/" + wallet.getId() + "/matches").with(user(EMAIL)))
-                .andExpect(status().isServiceUnavailable())
-                .andExpect(jsonPath("$.message").value("Matching is not connected to saved reports yet."));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.reportId").value(wallet.getId()));
     }
 
     @Test void existingLostReportCreationFeedsBrowse() throws Exception {
