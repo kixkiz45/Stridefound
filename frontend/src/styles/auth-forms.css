@@ -57,6 +57,25 @@
   margin: 0.35rem 0 0;
 }
 
+.field .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0;
+  color: var(--color-dark-blue);
+}
+
+.field--checkbox input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-dark-blue);
+}
+
+.field__hint {
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0 1.6rem;
+}
+
 .radio-group {
   display: flex;
   gap: 1.5rem;

@@ -1,10 +1,12 @@
 package edu.pace.laf.services;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import edu.pace.laf.dto.CreateFoundReportRequest;
 import edu.pace.laf.dto.CreateLostReportRequest;
 import edu.pace.laf.dto.ReportResponse;
 import edu.pace.laf.entities.Report;
@@ -34,19 +36,48 @@ public class ReportService {
     @Transactional
     public ReportResponse createLostReport(String ownerEmail, CreateLostReportRequest request) {
         User owner = findOwner(ownerEmail);
-        Report report = Report.builder()
-                .side(ReportSide.LOST)
-                .status(ReportStatus.ACTIVE)
-                .itemName(request.itemName().trim())
-                .category(request.category().trim())
-                .color(request.color().trim())
-                .description(request.description().trim())
-                .eventDate(request.date())
-                .campus(request.campus().trim())
-                .place(request.place().trim())
-                .owner(owner)
+        Report report = baseReport(ReportSide.LOST, owner, request.itemName(), request.category(), request.color(),
+                request.description(), request.date(), request.campus(), request.place()).build();
+        return ReportResponse.from(reportRepository.save(report));
+    }
+
+    /**
+     * Saves a new Active FOUND report under the given user, trimming surrounding whitespace from the text
+     * fields. Blank pickup instructions are stored as null.
+     *
+     * @param ownerEmail the logged-in user's email
+     * @param request    the already-validated item details, including pickup instructions and/or email consent
+     * @return the saved report
+     * @throws UserNotFoundException if no user has the given email
+     */
+    @Transactional
+    public ReportResponse createFoundReport(String ownerEmail, CreateFoundReportRequest request) {
+        User owner = findOwner(ownerEmail);
+        String pickupInstructions = request.pickupInstructions() == null || request.pickupInstructions().isBlank()
+                ? null
+                : request.pickupInstructions().trim();
+        Report report = baseReport(ReportSide.FOUND, owner, request.itemName(), request.category(), request.color(),
+                request.description(), request.date(), request.campus(), request.place())
+                .pickupInstructions(pickupInstructions)
+                .shareEmail(Boolean.TRUE.equals(request.shareEmail()))
                 .build();
         return ReportResponse.from(reportRepository.save(report));
+    }
+
+    private Report.ReportBuilder baseReport(ReportSide side, User owner, String itemName, String category,
+            String color, String description, LocalDate date, String campus, String place) {
+        return Report.builder()
+                .side(side)
+                .status(ReportStatus.ACTIVE)
+                .itemName(itemName.trim())
+                .category(category.trim())
+                .color(color.trim())
+                // Optional on the form; stored as an empty string so the column stays non-null.
+                .description(description == null ? "" : description.trim())
+                .eventDate(date)
+                .campus(campus.trim())
+                .place(place.trim())
+                .owner(owner);
     }
 
     /**

@@ -23,7 +23,7 @@ export default function MyReportsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   // Router state survives a reload, so keep the flag locally and clear it from history.
-  const [justReported] = useState(() => Boolean(location.state?.justReported));
+  const [justReported] = useState(() => location.state?.justReported ?? null);
 
   useEffect(() => {
     if (location.state?.justReported) {
@@ -56,7 +56,9 @@ export default function MyReportsPage() {
       <h2>My Reports</h2>
       {justReported && (
         <p className="form-info" role="status">
-          Your report was submitted. You can check for possible matches below.
+          {justReported === "found"
+            ? "Your found report was submitted. The owner can now find it."
+            : "Your report was submitted. You can check for possible matches below."}
         </p>
       )}
       <FormError message={error} />
@@ -82,7 +84,7 @@ export default function MyReportsPage() {
             <p className="report-item__meta">
               {report.place}, {report.campus} | {report.date}
             </p>
-            <p>{report.description}</p>
+            {report.description && <p>{report.description}</p>}
             {/* Only active lost reports can check for matches. The route is built from
                 the id; the backend's matchesLink (an API path) is not used. */}
             {report.side === "LOST" && report.status === "ACTIVE" && (

@@ -44,8 +44,12 @@ export default function ReportSummaryDialog({ reportId, onClose, onLogin }) {
             <div><dt>Location</dt><dd>{report.place}</dd></div>
             <div><dt>{report.side === "FOUND" ? "Date found" : "Date lost"}</dt><dd>{formatDate(report.date)}</dd></div>
           </dl>
-          <h4>Description</h4>
-          <p className="browse__full-description">{report.description}</p>
+          {report.description && (
+            <>
+              <h4>Description</h4>
+              <p className="browse__full-description">{report.description}</p>
+            </>
+          )}
           <p className="browse__note">This is a read-only item summary. Contact and return instructions are not available here yet.</p>
         </div>
       )}
