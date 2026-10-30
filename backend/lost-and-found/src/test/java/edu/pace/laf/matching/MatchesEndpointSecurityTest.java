@@ -27,7 +27,7 @@ import edu.pace.laf.repositories.UserRepository;
 class MatchesEndpointSecurityTest {
 
     private static final String STUDENT_EMAIL = "matching-test-student@pace.edu";
-    private static final String MATCHES_URL = "/api/reports/1/matches";
+    private static final String MATCHES_URL = "/api/reports/999999/matches";
 
     @Autowired
     private MockMvc mvc;
@@ -55,11 +55,11 @@ class MatchesEndpointSecurityTest {
 
     @Test
     void signedInUserGetsPastSecurityToTheEndpoint() throws Exception {
-        // Until saved reports are connected (step 4), a request that reaches the
-        // endpoint answers 503 with the matching message - proof it got past security.
+        // Saved reports are connected now, so a request that reaches the endpoint for a
+        // report id that does not exist answers 404 - proof it got past security.
         mvc.perform(get(MATCHES_URL).with(user(STUDENT_EMAIL)))
-                .andExpect(status().isServiceUnavailable())
-                .andExpect(jsonPath("$.message").value("Matching is not connected to saved reports yet."));
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").value("Report 999999 was not found."));
     }
 
     @Test
