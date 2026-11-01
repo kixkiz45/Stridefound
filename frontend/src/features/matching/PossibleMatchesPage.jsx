@@ -1,24 +1,30 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import MatchCard from './MatchCard.jsx'
 import { fetchPossibleMatches } from './matchingApi.js'
 import { formatType } from './formatters.js'
 import './possibleMatches.css'
+// Details reuses Browse's read-only item popup (Story 4), so both pages show items the same way.
+import ReportSummaryDialog from '../browse/ReportSummaryDialog'
+import '../browse/browse.css'
 
 /**
  * Story 5 - Possible matches (Screen Sketch 8).
  *
- * Route: /reports/:reportId/matches (added to App.jsx in step 4, inside ProtectedRoute).
+ * Route: /my-reports/:id/matches (App.jsx, inside ProtectedRoute). My Reports links here
+ * with "View possible matches" on each Active lost report.
  * The shared AppLayout already wraps every page in <main> and shows the Header, so this
  * page is a <section> and only draws its own content.
  *
  * Optional props (used by the browser preview and tests):
- *   reportId     overrides the id from the URL
+ *   reportId     overrides the :id from the URL
  *   loadMatches  overrides the API call
  */
 export default function PossibleMatchesPage({ reportId: reportIdProp, loadMatches = fetchPossibleMatches }) {
   const params = useParams()
-  const reportId = reportIdProp ?? params.reportId
+  const reportId = reportIdProp ?? params.id
+  const navigate = useNavigate()
+  const [detailsId, setDetailsId] = useState(null)
 
   const [state, setState] = useState({ status: 'loading', data: null, error: null })
   const [announcement, setAnnouncement] = useState('')
@@ -60,6 +66,11 @@ export default function PossibleMatchesPage({ reportId: reportIdProp, loadMatche
   const minimumScore = data?.minimumScore ?? 30
   const maxResults = data?.maxResults ?? 5
   const otherSide = data?.type === 'FOUND' ? 'lost' : 'found'
+
+  // Same as Browse: an expired session sends you to Log in, then back here.
+  function logInAgain() {
+    navigate('/login', { replace: true, state: { from: { pathname: `/my-reports/${reportId}/matches` } } })
+  }
 
   return (
     <section className="pm-page" aria-labelledby="pm-title" aria-busy={busy}>
@@ -108,10 +119,16 @@ export default function PossibleMatchesPage({ reportId: reportIdProp, loadMatche
       {data && status !== 'error' && data.matches.length > 0 && (
         <ol className="pm-list" aria-label="Suggested matches, highest similarity first">
           {data.matches.map((match) => (
-            <MatchCard key={match.reportId} match={match} />
+            <MatchCard key={match.reportId} match={match} onOpenDetails={setDetailsId} />
           ))}
         </ol>
       )}
+
+      <p className="pm-footer">
+        <Link to="/my-reports" className="pm-link">
+          Back to My Reports
+        </Link>
+      </p>
 
       <p className="pm-footer">
         Not your item?{' '}
@@ -120,6 +137,15 @@ export default function PossibleMatchesPage({ reportId: reportIdProp, loadMatche
         </Link>{' '}
         or check again later. Scores show similarity, not proof of ownership.
       </p>
+
+      {detailsId !== null && (
+        <ReportSummaryDialog
+          key={detailsId}
+          reportId={detailsId}
+          onClose={() => setDetailsId(null)}
+          onLogin={logInAgain}
+        />
+      )}
     </section>
   )
 }
