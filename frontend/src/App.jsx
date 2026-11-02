@@ -9,7 +9,7 @@ import HomePage from "./pages/HomePage";
 import BrowsePage from "./features/browse/BrowsePage";
 import ReportPage from "./pages/ReportPage";
 import MyReportsPage from "./pages/MyReportsPage";
-import MatchesPage from "./pages/MatchesPage";
+import PossibleMatchesPage from "./features/matching/PossibleMatchesPage";
 
 function App() {
   const { isLoading } = useAuth();
@@ -76,7 +76,7 @@ function App() {
           path="/my-reports/:id/matches"
           element={
             <ProtectedRoute>
-              <MatchesPage />
+              <PossibleMatchesPage />
             </ProtectedRoute>
           }
         />
