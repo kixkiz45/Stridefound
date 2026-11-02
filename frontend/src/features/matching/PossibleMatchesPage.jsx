@@ -63,8 +63,9 @@ export default function PossibleMatchesPage({ reportId: reportIdProp, loadMatche
 
   const { status, data, error } = state
   const busy = status === 'loading' || status === 'refreshing'
-  const minimumScore = data?.minimumScore ?? 30
-  const maxResults = data?.maxResults ?? 5
+  // The limits come from the server (app.matching.* settings), so they are only shown once known.
+  const minimumScore = data?.minimumScore
+  const maxResults = data?.maxResults
   const otherSide = data?.type === 'FOUND' ? 'lost' : 'found'
 
   // Same as Browse: an expired session sends you to Log in, then back here.
@@ -88,9 +89,11 @@ export default function PossibleMatchesPage({ reportId: reportIdProp, loadMatche
         <button type="button" className="pm-button pm-button-primary" onClick={() => load(true)} disabled={busy}>
           {status === 'refreshing' ? 'Refreshing…' : 'Refresh'}
         </button>
-        <p className="pm-limits">
-          Up to {maxResults} results | {minimumScore}/100 or higher
-        </p>
+        {data && (
+          <p className="pm-limits">
+            Up to {maxResults} results | {minimumScore}/100 or higher
+          </p>
+        )}
       </div>
 
       <p className="pm-visually-hidden" role="status" aria-live="polite">
