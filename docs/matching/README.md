@@ -7,7 +7,7 @@ explanations, the results page and matching test data.
 
 From one of your own **Active** reports, the app compares it with every **Active** report on
 the other side (Lost vs Found) posted by **other users**, scores each pair out of 100, and
-shows up to **5** suggestions scoring **30 or more**, highest first, each with a short reason
+shows up to **5** suggestions scoring **35 or more** (team setting; the Project Plan started at 30), highest first, each with a short reason
 and a Details button. Results are recalculated on every request; nothing is cached, so
 Refresh always reflects new, edited, resolved, withdrawn and removed reports.
 
@@ -32,7 +32,7 @@ app.matching.description-weight=25
 app.matching.color-weight=15
 app.matching.date-weight=15
 app.matching.location-weight=15
-app.matching.minimum-score=30
+app.matching.minimum-score=30   # default; the team set 35 in application.properties
 app.matching.max-results=5
 ```
 
@@ -54,15 +54,13 @@ Found: "Black wallet", Wallet, Black, "Black leather wallet found on a library t
 | Location | 15 | both NYC Library |
 | **Total** | **86** | Reason: "Same category, color and location. Similar description, 1 day apart." |
 
-### Decision needed from the team
+### Team decision: minimum score 35
 
-With the Project Plan weights, **same day + same place alone scores exactly 30**, which meets
-the "at least 30" rule. In the test data a found *water bottle* is therefore suggested for a
-lost *wallet* (see `MatchServiceTest.minimumScoreIsInclusiveAndConfigurable`). Options:
+With the Project Plan weights, **same day + same place alone scores exactly 30**. In the test data a found *water bottle* at the same place on the same day as the lost wallet scored 30, which met the original "at least 30" rule even though it is clearly a different item. **The team therefore set the minimum to 35** (`app.matching.minimum-score=35` in application.properties), so time and place alone are no longer enough; at least one property of the item itself (category, description or color) must also match.
 
-1. Keep it (it follows the plan; the reason text makes it obvious it is weak).
-2. Raise `app.matching.minimum-score` to 35 - one config line, already tested.
-3. Require at least one item-describing factor (category, description or color) to score.
+Options the team considered: keep 30 (follows the plan, and the reason text shows the match is
+weak), **raise the minimum to 35 (chosen: one config line, already tested)**, or require at least
+one item-describing factor to score (more code).
 
 ## API
 
@@ -73,7 +71,7 @@ lost *wallet* (see `MatchServiceTest.minimumScoreIsInclusiveAndConfigurable`). O
   "reportId": 1,
   "itemName": "Black wallet",
   "type": "LOST",
-  "minimumScore": 30,
+  "minimumScore": 35,
   "maxResults": 5,
   "calculatedAt": "2026-09-25T14:03:11Z",
   "matches": [
@@ -188,7 +186,8 @@ It is tested by `ReportMatchCandidateSourceTest` (field mapping and the query it
 `MatchScorerTest`, `MatchReasonBuilderTest`, `MatchServiceTest`, `MatchingPropertiesTest`,
 `MatchControllerTest`, `ReportMatchCandidateSourceTest`, `MatchesEndpointSecurityTest`
 (real HTTP requests through the team's `SecurityConfig`), and `MatchesWithSavedReportsTest`
-(saves the wallet story in the H2 database and checks 86, 64, 30 over HTTP).
+(saves the wallet story in the H2 database and checks 86, 64, 30 over HTTP; this test pins the
+minimum to the Project Plan default of 30 so it checks the connection, not the tuned cutoff).
 Fictional data lives in `MatchingTestData` (the Project Plan wallet story).
 Run with `./mvnw test -Dtest='edu.pace.laf.matching.*Test'`.
 
@@ -199,7 +198,7 @@ accounts and the wallet-story reports at
 startup, because the H2 database is emptied on every restart:
 `./mvnw spring-boot:run -Dspring-boot.run.profiles=us5-demo`, then sign in as
 `demo.student@pace.edu`, `demo.faculty@pace.edu` or `demo.finder@pace.edu` (password
-`demo-password`). On a fresh start the student's Black wallet is report 1 (matches 86, 64, 30),
+`demo-password`). On a fresh start the student's Black wallet is report 1 (matches 86 and 64 at the team's minimum of 35),
 the faculty member's found wallet is report 2, and the student's Laptop charger (report 6) has
 no matches. Found reports can also be posted on the site (Report Item, Story 3). Member 1's `dev`
 profile seeds a different, smaller set of accounts and reports.
