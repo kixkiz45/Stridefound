@@ -9,6 +9,30 @@
   margin-top: 0;
 }
 
+.my-reports__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.my-reports__tab {
+  background-color: var(--color-white);
+  color: var(--color-dark-blue);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.my-reports__tab--active {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-dark-blue);
+}
+
 .my-reports__list {
   list-style: none;
   padding: 0;
@@ -47,6 +71,42 @@
   margin-top: 0.25rem;
   color: var(--color-dark-blue);
   font-weight: 600;
+}
+
+.report-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.report-item__actions-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.report-item__action {
+  background-color: var(--color-white);
+  color: var(--color-dark-blue);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.report-item__action--gold {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.report-item__action:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .status-badge {

@@ -6,7 +6,9 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import edu.pace.laf.dto.CreateFoundReportRequest;
 import edu.pace.laf.dto.CreateLostReportRequest;
 import edu.pace.laf.dto.ReportResponse;
+import edu.pace.laf.dto.UpdateReportRequest;
 import edu.pace.laf.services.ReportService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -66,5 +69,33 @@ public class ReportController {
     @GetMapping("/mine")
     public List<ReportResponse> getMyReports(Authentication authentication) {
         return reportService.getMyReports(authentication.getName());
+    }
+
+    /**
+     * Replaces the editable details of one of the logged-in user's own Active reports. Side and
+     * status are not editable through this endpoint.
+     *
+     * @param id             the report to edit
+     * @param request        the validated replacement details
+     * @param authentication the current session; its name is the owner's email
+     * @return the updated report
+     */
+    @PutMapping("/{id}")
+    public ReportResponse updateReport(@PathVariable Long id, @Valid @RequestBody UpdateReportRequest request,
+            Authentication authentication) {
+        return reportService.updateReport(authentication.getName(), id, request);
+    }
+
+    /**
+     * Withdraws one of the logged-in user's own Active reports; it stays in their history as
+     * WITHDRAWN rather than being deleted.
+     *
+     * @param id             the report to withdraw
+     * @param authentication the current session; its name is the owner's email
+     * @return the updated report
+     */
+    @PostMapping("/{id}/withdraw")
+    public ReportResponse withdrawReport(@PathVariable Long id, Authentication authentication) {
+        return reportService.withdrawReport(authentication.getName(), id);
     }
 }

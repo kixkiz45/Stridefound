@@ -8,6 +8,7 @@ import CreateAccountPage from "./pages/CreateAccountPage";
 import HomePage from "./pages/HomePage";
 import BrowsePage from "./features/browse/BrowsePage";
 import ReportPage from "./pages/ReportPage";
+import EditReportPage from "./pages/EditReportPage";
 import MyReportsPage from "./pages/MyReportsPage";
 import PossibleMatchesPage from "./features/matching/PossibleMatchesPage";
 
@@ -68,6 +69,14 @@ function App() {
           element={
             <ProtectedRoute>
               <MyReportsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/my-reports/:id/edit"
+          element={
+            <ProtectedRoute>
+              <EditReportPage />
             </ProtectedRoute>
           }
         />
