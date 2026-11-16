@@ -1,0 +1,33 @@
+package edu.pace.laf.reportdetails;
+
+// Handle these errors here without changing errors on the other pages.
+
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import edu.pace.laf.exceptions.ApiError;
+import edu.pace.laf.exceptions.UserNotFoundException;
+
+@Order(Ordered.HIGHEST_PRECEDENCE)
+@RestControllerAdvice(assignableTypes = ReportDetailsController.class)
+public class ReportDetailsExceptionHandler {
+    @ExceptionHandler(ReportDetailsException.class)
+    public ResponseEntity<ApiError> reportError(ReportDetailsException error) {
+        return ResponseEntity.status(error.getStatus()).body(new ApiError(error.getStatus(),
+                HttpStatus.valueOf(error.getStatus()).getReasonPhrase(), error.getMessage()));
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ApiError> expiredSession(UserNotFoundException error) {
+        return ResponseEntity.status(401).body(new ApiError(401, "Unauthorized", error.getMessage()));
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiError> invalidId(MethodArgumentTypeMismatchException error) {
+        return ResponseEntity.badRequest().body(new ApiError(400, "Bad Request", "Use a valid report number."));
+    }
+}

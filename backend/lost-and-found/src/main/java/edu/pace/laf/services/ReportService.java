@@ -172,7 +172,8 @@ public class ReportService {
      */
     private Report requireOwnActiveReport(Long reportId, String ownerEmail) {
         User owner = findOwner(ownerEmail);
-        Report report = reportRepository.findById(reportId)
+        // Wait for another edit or resolve to finish before checking this report.
+        Report report = reportRepository.findForChange(reportId)
                 .orElseThrow(() -> new ReportNotFoundException("No report found with id " + reportId));
         if (!Objects.equals(report.getOwner().getId(), owner.getId())) {
             throw new NotReportOwnerException("You can only edit or withdraw your own reports");

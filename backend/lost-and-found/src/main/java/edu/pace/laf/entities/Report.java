@@ -96,6 +96,9 @@ public class Report {
     @JoinColumn(name = "owner_id", nullable = false, updatable = false)
     private User owner;
 
+    // Keep the first resolved time. Older reports may not have one.
+    private Instant resolvedAt;
+
     /** When the report was created; set automatically. */
     @CreationTimestamp
     @Column(nullable = false, updatable = false)

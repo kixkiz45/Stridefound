@@ -215,7 +215,7 @@ class ReportServiceTest {
     void updateReportSavesEditedFieldsOnOwnedActiveLostReport() {
         Report report = activeReport(5L, jane, ReportSide.LOST);
         when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-        when(reportRepository.findById(5L)).thenReturn(Optional.of(report));
+        when(reportRepository.findForChange(5L)).thenReturn(Optional.of(report));
         when(reportRepository.save(any(Report.class))).thenAnswer(inv -> inv.getArgument(0));
 
         ReportResponse response = reportService.updateReport("jane@pace.edu", 5L, updateRequest(null, null));
@@ -238,7 +238,7 @@ class ReportServiceTest {
     void updateReportOnFoundReportWithPickupInstructionsSucceeds() {
         Report report = activeReport(5L, jane, ReportSide.FOUND);
         when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-        when(reportRepository.findById(5L)).thenReturn(Optional.of(report));
+        when(reportRepository.findForChange(5L)).thenReturn(Optional.of(report));
         when(reportRepository.save(any(Report.class))).thenAnswer(inv -> inv.getArgument(0));
 
         reportService.updateReport("jane@pace.edu", 5L, updateRequest("  Front desk  ", null));
@@ -253,7 +253,7 @@ class ReportServiceTest {
     void updateReportOnFoundReportWithEmailConsentOnlySucceeds() {
         Report report = activeReport(5L, jane, ReportSide.FOUND);
         when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-        when(reportRepository.findById(5L)).thenReturn(Optional.of(report));
+        when(reportRepository.findForChange(5L)).thenReturn(Optional.of(report));
         when(reportRepository.save(any(Report.class))).thenAnswer(inv -> inv.getArgument(0));
 
         reportService.updateReport("jane@pace.edu", 5L, updateRequest(null, true));
@@ -268,7 +268,7 @@ class ReportServiceTest {
     void updateReportOnFoundReportWithoutContactMethodThrowsAndSavesNothing() {
         Report report = activeReport(5L, jane, ReportSide.FOUND);
         when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-        when(reportRepository.findById(5L)).thenReturn(Optional.of(report));
+        when(reportRepository.findForChange(5L)).thenReturn(Optional.of(report));
 
         assertThatThrownBy(() -> reportService.updateReport("jane@pace.edu", 5L, updateRequest("   ", false)))
                 .isInstanceOf(ContactMethodMissingException.class);
@@ -279,7 +279,7 @@ class ReportServiceTest {
     void updateReportOnLostReportIgnoresContactMethodRule() {
         Report report = activeReport(5L, jane, ReportSide.LOST);
         when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-        when(reportRepository.findById(5L)).thenReturn(Optional.of(report));
+        when(reportRepository.findForChange(5L)).thenReturn(Optional.of(report));
         when(reportRepository.save(any(Report.class))).thenAnswer(inv -> inv.getArgument(0));
 
         reportService.updateReport("jane@pace.edu", 5L, updateRequest(null, null));
@@ -290,7 +290,7 @@ class ReportServiceTest {
     @Test
     void updateReportWithUnknownReportIdThrowsAndSavesNothing() {
         when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-        when(reportRepository.findById(99L)).thenReturn(Optional.empty());
+        when(reportRepository.findForChange(99L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> reportService.updateReport("jane@pace.edu", 99L, updateRequest(null, null)))
                 .isInstanceOf(ReportNotFoundException.class);
@@ -301,7 +301,7 @@ class ReportServiceTest {
     void updateReportOnAnotherUsersReportThrowsAndSavesNothing() {
         Report report = activeReport(5L, sam, ReportSide.LOST);
         when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-        when(reportRepository.findById(5L)).thenReturn(Optional.of(report));
+        when(reportRepository.findForChange(5L)).thenReturn(Optional.of(report));
 
         assertThatThrownBy(() -> reportService.updateReport("jane@pace.edu", 5L, updateRequest(null, null)))
                 .isInstanceOf(NotReportOwnerException.class);
@@ -314,7 +314,7 @@ class ReportServiceTest {
             Report report = activeReport(5L, jane, ReportSide.LOST);
             report.setStatus(closed);
             when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-            when(reportRepository.findById(5L)).thenReturn(Optional.of(report));
+            when(reportRepository.findForChange(5L)).thenReturn(Optional.of(report));
 
             assertThatThrownBy(() -> reportService.updateReport("jane@pace.edu", 5L, updateRequest(null, null)))
                     .isInstanceOf(ReportNotActiveException.class);
@@ -335,7 +335,7 @@ class ReportServiceTest {
     void withdrawReportSetsStatusToWithdrawn() {
         Report report = activeReport(5L, jane, ReportSide.LOST);
         when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-        when(reportRepository.findById(5L)).thenReturn(Optional.of(report));
+        when(reportRepository.findForChange(5L)).thenReturn(Optional.of(report));
         when(reportRepository.save(any(Report.class))).thenAnswer(inv -> inv.getArgument(0));
 
         ReportResponse response = reportService.withdrawReport("jane@pace.edu", 5L);
@@ -350,7 +350,7 @@ class ReportServiceTest {
     @Test
     void withdrawReportOnUnknownReportIdThrowsAndSavesNothing() {
         when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-        when(reportRepository.findById(99L)).thenReturn(Optional.empty());
+        when(reportRepository.findForChange(99L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> reportService.withdrawReport("jane@pace.edu", 99L))
                 .isInstanceOf(ReportNotFoundException.class);
@@ -361,7 +361,7 @@ class ReportServiceTest {
     void withdrawReportOnAnotherUsersReportThrowsAndSavesNothing() {
         Report report = activeReport(5L, sam, ReportSide.LOST);
         when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-        when(reportRepository.findById(5L)).thenReturn(Optional.of(report));
+        when(reportRepository.findForChange(5L)).thenReturn(Optional.of(report));
 
         assertThatThrownBy(() -> reportService.withdrawReport("jane@pace.edu", 5L))
                 .isInstanceOf(NotReportOwnerException.class);
@@ -374,7 +374,7 @@ class ReportServiceTest {
             Report report = activeReport(5L, jane, ReportSide.LOST);
             report.setStatus(closed);
             when(userRepository.findByEmail("jane@pace.edu")).thenReturn(Optional.of(jane));
-            when(reportRepository.findById(5L)).thenReturn(Optional.of(report));
+            when(reportRepository.findForChange(5L)).thenReturn(Optional.of(report));
 
             assertThatThrownBy(() -> reportService.withdrawReport("jane@pace.edu", 5L))
                     .isInstanceOf(ReportNotActiveException.class);
