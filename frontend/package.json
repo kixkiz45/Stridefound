@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "node --test tests/us*/*.test.mjs",
     "check:us4": "npm test && npm run lint && npm run build",
-    "check:us6": "npm test && npm run lint && npm run build"
+    "check:us6": "npm test && npm run lint && npm run build",
+    "check:us8": "npm test && npm run lint && npm run build"
   },
   "dependencies": {
     "react": "^19.2.8",

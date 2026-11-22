@@ -3,6 +3,8 @@ import { useAuth } from "./context/AuthContext";
 import AppLayout from "./components/layout/AppLayout";
 import ProtectedRoute from "./components/routing/ProtectedRoute";
 import GuestRoute from "./components/routing/GuestRoute";
+import AdminRoute from "./components/routing/AdminRoute";
+import AdminReviewPage from "./features/admin/AdminReviewPage";
 import LoginPage from "./pages/LoginPage";
 import CreateAccountPage from "./pages/CreateAccountPage";
 import HomePage from "./pages/HomePage";
@@ -87,6 +89,14 @@ function App() {
             <ProtectedRoute>
               <PossibleMatchesPage />
             </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/reports"
+          element={
+            <AdminRoute>
+              <AdminReviewPage />
+            </AdminRoute>
           }
         />
         <Route path="*" element={<Navigate to="/" replace />} />
