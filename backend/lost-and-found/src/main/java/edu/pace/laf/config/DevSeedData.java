@@ -27,7 +27,7 @@ import edu.pace.laf.repositories.UserRepository;
 @Component
 @Profile("dev")
 public class DevSeedData implements CommandLineRunner {
-    static final String PASSWORD = "password321";
+    static final String PASSWORD = "Cod2-Twins-Moonwalk";
     static final String STUDENT_EMAIL = "student@pace.edu";
     static final String STAFF_EMAIL = "staff@pace.edu";
     static final String ADMIN_EMAIL = "admin@pace.edu";
