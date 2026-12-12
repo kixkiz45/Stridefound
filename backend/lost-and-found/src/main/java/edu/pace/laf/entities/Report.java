@@ -99,6 +99,18 @@ public class Report {
     // Keep the first resolved time. Older reports may not have one.
     private Instant resolvedAt;
 
+    /** Why an admin removed this report; only set when the status is REMOVED. */
+    @Column(length = 500)
+    private String removalReason;
+
+    /** The admin who removed this report; never sent to the report's author. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "removed_by_id")
+    private User removedBy;
+
+    /** When an admin removed this report. */
+    private Instant removedAt;
+
     /** When the report was created; set automatically. */
     @CreationTimestamp
     @Column(nullable = false, updatable = false)

@@ -1,18 +1,19 @@
-# Pace Lost and Found
+# Stridefound
 
-Pace Lost and Found is a website for Pace University students and faculty. Our goal is to help users report lost or found items, search campus reports, and find possible matches so items can get back to their owners.
+Stridefound is a website for university students and faculty. Our goal is to help users report lost or found items, search campus reports, and find possible matches so items can get back to their owners.
 
 ## What we use
 
-| Part | Tools |
-| --- | --- |
-| Frontend | JavaScript, React, and Vite |
-| Backend | Java and Spring Boot |
-| Local database | H2 in memory |
+| Part           | Tools                       |
+| -------------- | --------------------------- |
+| Frontend       | JavaScript, React, and Vite |
+| Backend        | Java and Spring Boot        |
+| Local database | H2 in memory                |
 
 ## Setup
 
 You will need:
+
 - **JDK 25**, with `JAVA_HOME` pointing to the JDK folder, not its `bin` folder.
 - **Node.js 24 and npm**.
 - **Git** to work with the shared repository. VS Code is optional.

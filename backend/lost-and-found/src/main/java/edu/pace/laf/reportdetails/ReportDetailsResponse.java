@@ -10,7 +10,7 @@ import edu.pace.laf.matching.ReportSide;
 public record ReportDetailsResponse(Long id, ReportSide side, ReportStatus status, String itemName,
         String category, String color, String description, LocalDate date, String campus, String place,
         Instant createdAt, Instant resolvedAt, boolean isOwner, boolean canResolve,
-        String pickupInstructions, String contactEmail) {
+        String pickupInstructions, String contactEmail, String removalReason, Instant removedAt) {
 
     static ReportDetailsResponse from(Report report, Long viewerId) {
         boolean own = ReportAccess.isOwner(viewerId, report.getOwner().getId());
@@ -22,6 +22,7 @@ public record ReportDetailsResponse(Long id, ReportSide side, ReportStatus statu
         return new ReportDetailsResponse(report.getId(), report.getSide(), report.getStatus(),
                 report.getItemName(), report.getCategory(), report.getColor(), report.getDescription(),
                 report.getEventDate(), report.getCampus(), report.getPlace(), report.getCreatedAt(),
-                report.getResolvedAt(), own, ReportAccess.canResolve(own, report.getStatus()), pickup, email);
+                report.getResolvedAt(), own, ReportAccess.canResolve(own, report.getStatus()), pickup, email,
+                report.getRemovalReason(), report.getRemovedAt());
     }
 }

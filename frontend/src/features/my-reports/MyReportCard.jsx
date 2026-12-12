@@ -27,6 +27,9 @@ export default function MyReportCard({ report, onWithdraw }) {
         {report.place}, {report.campus} | {report.date}
       </p>
       {report.description && <p>{report.description}</p>}
+      {report.status === "REMOVED" && report.removalReason && (
+        <p className="report-item__meta">Removed by an admin: {report.removalReason}</p>
+      )}
 
       <div className="report-item__actions">
         <div className="report-item__actions-group">

@@ -21,8 +21,8 @@ import edu.pace.laf.repositories.ReportRepository;
 import edu.pace.laf.repositories.UserRepository;
 
 /**
- * Seeds two login accounts and sample reports for local development, only when the dev profile is on.
- * Run with {@code --spring.profiles.active=dev}. Both accounts use the password {@value #PASSWORD}.
+ * Seeds three login accounts (student, faculty, admin) and sample reports for local development, only when
+ * the dev profile is on. Run with {@code --spring.profiles.active=dev}. All accounts use the password {@value #PASSWORD}.
  */
 @Component
 @Profile("dev")
@@ -30,6 +30,7 @@ public class DevSeedData implements CommandLineRunner {
     static final String PASSWORD = "password321";
     static final String STUDENT_EMAIL = "student@pace.edu";
     static final String STAFF_EMAIL = "staff@pace.edu";
+    static final String ADMIN_EMAIL = "admin@pace.edu";
 
     private final ReportRepository reports;
     private final UserRepository users;
@@ -56,6 +57,7 @@ public class DevSeedData implements CommandLineRunner {
 
         User student = users.save(account("Sam Student", STUDENT_EMAIL, UserType.STUDENT));
         User staff = users.save(account("Stella Staff", STAFF_EMAIL, UserType.FACULTY));
+        User admin = users.save(account("Alex Admin", ADMIN_EMAIL, UserType.ADMIN));
 
         LocalDate today = LocalDate.now();
         reports.saveAll(List.of(
@@ -76,7 +78,8 @@ public class DevSeedData implements CommandLineRunner {
             lost(staff, "Brown wallet", "Wallet", "Brown", "Folded brown wallet with a snap closure.", "NYC", "Library", today.minusDays(6)),
             // Closed reports, which should stay out of Browse.
             closed(student, "Returned umbrella", "Other", "Blue", "Closed example; not visible in Browse.", ReportSide.FOUND, ReportStatus.RESOLVED, today),
-            closed(staff, "Withdrawn notebook", "Books", "Gray", "Closed example; not visible in Browse.", ReportSide.LOST, ReportStatus.WITHDRAWN, today)
+            closed(staff, "Withdrawn notebook", "Books", "Gray", "Closed example; not visible in Browse.", ReportSide.LOST, ReportStatus.WITHDRAWN, today),
+            removed(student, admin, "Duplicate of another black wallet report.", today)
         ));
     }
 
@@ -101,5 +104,14 @@ public class DevSeedData implements CommandLineRunner {
             ReportSide side, ReportStatus status, LocalDate date) {
         return Report.builder().owner(owner).side(side).status(status).itemName(name).category(category).color(color)
                 .description(description).campus("NYC").place("Library").eventDate(date).build();
+    }
+
+    private Report removed(User owner, User admin, String reason, LocalDate date) {
+        Report report = closed(owner, "Duplicate wallet post", "Wallet", "Black", "Removed example; not visible in Browse.",
+                ReportSide.LOST, ReportStatus.REMOVED, date);
+        report.setRemovalReason(reason);
+        report.setRemovedBy(admin);
+        report.setRemovedAt(java.time.Instant.now());
+        return report;
     }
 }

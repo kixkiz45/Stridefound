@@ -61,6 +61,12 @@ export default function MyReportDetailsDialog({ report, onClose }) {
             <p className="browse__full-description">{report.description}</p>
           </>
         )}
+        {report.status === "REMOVED" && report.removalReason && (
+          <>
+            <h4>Removal reason</h4>
+            <p className="browse__full-description">{report.removalReason}</p>
+          </>
+        )}
         {report.side === "FOUND" && (report.pickupInstructions || report.shareEmail) && (
           <>
             <h4>Return this item</h4>

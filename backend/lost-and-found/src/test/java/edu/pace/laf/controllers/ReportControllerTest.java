@@ -75,7 +75,7 @@ class ReportControllerTest {
     private ReportResponse response(long id) {
         return new ReportResponse(id, ReportSide.LOST, ReportStatus.ACTIVE, "Black wallet", "Wallet", "Black",
                 "Leather wallet", LocalDate.now().minusDays(1), "Pleasantville", "Library", Instant.now(),
-                "/api/reports/" + id + "/matches", null, false, null);
+                "/api/reports/" + id + "/matches", null, false, null, null, null);
     }
 
     private CreateFoundReportRequest foundRequest(String pickupInstructions, Boolean shareEmail) {
@@ -86,7 +86,7 @@ class ReportControllerTest {
     private ReportResponse foundResponse(long id) {
         return new ReportResponse(id, ReportSide.FOUND, ReportStatus.ACTIVE, "Black wallet", "Wallet", "Black",
                 "Leather wallet", LocalDate.now().minusDays(1), "Pleasantville", "Library", Instant.now(),
-                "/api/reports/" + id + "/matches", "Front desk", true, null);
+                "/api/reports/" + id + "/matches", "Front desk", true, null, null, null);
     }
 
     @Test
@@ -352,7 +352,7 @@ class ReportControllerTest {
     void withdrawReportReturns200WithWithdrawnStatus() throws Exception {
         ReportResponse withdrawn = new ReportResponse(5L, ReportSide.LOST, ReportStatus.WITHDRAWN, "Black wallet",
                 "Wallet", "Black", "Leather wallet", LocalDate.now().minusDays(1), "Pleasantville", "Library",
-                Instant.now(), "/api/reports/5/matches", null, false, null);
+                Instant.now(), "/api/reports/5/matches", null, false, null, null, null);
         when(reportService.withdrawReport("jane@pace.edu", 5L)).thenReturn(withdrawn);
 
         mockMvc.perform(post("/api/reports/5/withdraw")

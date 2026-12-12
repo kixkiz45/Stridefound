@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { isAdmin } from "../../features/admin/adminReviewState.mjs";
 import "./Header.css";
 
 const tabClass = ({ isActive }) =>
@@ -16,7 +17,7 @@ export default function Header() {
 
   return (
     <header className="app-header">
-      <h1 className="app-header__title">Pace Lost and Found</h1>
+      <h1 className="app-header__title">Stridefound</h1>
       {user ? (
         <nav className="app-header__nav">
           <NavLink to="/" end className={tabClass}>
@@ -31,6 +32,11 @@ export default function Header() {
           <NavLink to="/my-reports" className={tabClass}>
             My Reports
           </NavLink>
+          {isAdmin(user) && (
+            <NavLink to="/admin/reports" className={tabClass}>
+              Admin
+            </NavLink>
+          )}
           <button
             type="button"
             className="app-header__tab app-header__logout"
