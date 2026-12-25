@@ -4,7 +4,7 @@ Stridefound is a website for university students and faculty. Our goal is to hel
 
 **Pace University Software Engineering Studio team** · Josephine Chan, Kissinger Kissi, Mostafa Omar, and Justin Tom
 
-[Try the matching demo](https://kixkiz45.github.io/StrideFound-Demo/) with fictional reports, or follow the setup below to run the full application.
+[Try the matching demo](https://kixkiz45.github.io/stridefound-demo/) with fictional reports, or follow the setup below to run the full application.
 
 ## What we use
 
