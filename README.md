@@ -1,8 +1,6 @@
 # StrideFound
 
-Stridefound is a website for university students and faculty. Our goal is to help users report lost or found items, search campus reports, and find possible matches so items can get back to their owners.
-
-**Pace University Software Engineering Studio team** · Josephine Chan, Kissinger Kissi, Mostafa Omar, and Justin Tom
+StrideFound is a website for university students and faculty. Our goal is to help users report lost or found items, search campus reports, and find possible matches so items can get back to their owners.
 
 [Try the matching demo](https://kixkiz45.github.io/stridefound-demo/) with fictional reports, or follow the setup below to run the full application.
 
@@ -119,3 +117,7 @@ npm.cmd test
 npm.cmd run lint
 npm.cmd run build
 ```
+
+## Contributors
+
+**Pace University Software Engineering Studio team** · Josephine Chan, Kissinger Kissi, Mostafa Omar, and Justin Tom
